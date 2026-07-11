@@ -215,13 +215,19 @@ class TicketView(View):
 
         overwrites = {
             guild.default_role: discord.PermissionOverwrite(read_messages=False),
-            interaction.user: discord.PermissionOverwrite(read_messages=True, send_messages=True),
-            guild.me: discord.PermissionOverwrite(read_messages=True, send_messages=True),
+            interaction.user: discord.PermissionOverwrite(
+                read_messages=True, send_messages=True, read_message_history=True
+            ),
+            guild.me: discord.PermissionOverwrite(
+                read_messages=True, send_messages=True, read_message_history=True
+            ),
         }
 
         ruolo_staff = guild.get_role(ruolo_staff_id)
         if ruolo_staff:
-            overwrites[ruolo_staff] = discord.PermissionOverwrite(read_messages=True, send_messages=True)
+            overwrites[ruolo_staff] = discord.PermissionOverwrite(
+                read_messages=True, send_messages=True, read_message_history=True
+            )
 
         try:
             if categoria:

@@ -1,6 +1,3 @@
-from dotenv import load_dotenv
-load_dotenv()
-
 import os
 import io
 import asyncio
@@ -36,9 +33,9 @@ if not DISCORD_TOKEN or not OPENAI_API_KEY:
 # ---- I TUOI ID ----
 CATEGORIA_TICKET_ID = 1523785816139366543
 RUOLO_STAFF_GENERALE = 1523787161152000171
-RUOLO_TUTOR = 1523787161152000171
+RUOLO_TUTOR = 1524511890762633377
 RUOLO_TITOLARE = 1523760178535600159
-CANALE_TRANSCRIPT_ID = 1525612278093713564
+CANALE_TRANSCRIPT_ID = 1525034504543273010
 
 PREFISSI_TICKET = ["ticket-", "ruoli-", "titolare-", "supporto-", "generale-"]
 
@@ -244,6 +241,13 @@ class TicketView(View):
                 f"✅ Ticket aperto con successo! Vai su {canale_ticket.mention}", ephemeral=True
             )
 
+            # FIX: se il messaggio di benvenuto viene mandato nello stesso
+            # istante in cui il canale viene creato, a volte il client
+            # Discord dell'utente non fa in tempo a sincronizzare i nuovi
+            # permessi e il messaggio resta "invisibile" finché non
+            # aggiorna manualmente. Una piccola pausa risolve il problema.
+            await asyncio.sleep(1)
+
             embed = discord.Embed(
                 title=f"🎫 ticket-{nome_categoria}",
                 description=(
@@ -254,7 +258,12 @@ class TicketView(View):
                 color=discord.Color.orange(),
             )
 
-            content_ping = ruolo_staff.mention if ruolo_staff else f"@Staff-{nome_categoria}"
+            ruolo_o_fallback = ruolo_staff.mention if ruolo_staff else f"@Staff-{nome_categoria}"
+            # FIX: menzioniamo l'utente DIRETTAMENTE nel contenuto del
+            # messaggio (non solo dentro l'embed). Le menzioni scritte solo
+            # nella descrizione di un embed non generano una vera notifica
+            # e spesso non forzano l'aggiornamento del canale per l'utente.
+            content_ping = f"{interaction.user.mention} {ruolo_o_fallback}"
             view_chiusura = ChiudiTicketView()
             await canale_ticket.send(content=content_ping, embed=embed, view=view_chiusura)
 

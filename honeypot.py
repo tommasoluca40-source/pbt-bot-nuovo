@@ -35,9 +35,9 @@ from discord.ext import commands
 
 # --- CONFIGURAZIONE ---------------------------------------------------
 # ID del canale honeypot (quello "trappola")
-HONEYPOT_CHANNEL_ID = int(os.getenv("HONEYPOT_CHANNEL_ID", "0"))
+HONEYPOT_CHANNEL_ID = int(os.getenv("HONEYPOT_CHANNEL_ID", "1531774912820154398"))
 # ID del canale dove loggare i ban (canale mod)
-MOD_LOG_CHANNEL_ID = int(os.getenv("MOD_LOG_CHANNEL_ID", "0"))
+MOD_LOG_CHANNEL_ID = int(os.getenv("MOD_LOG_CHANNEL_ID", "1523938975813730338"))
 # Motivo del kick mostrato nell'audit log del server
 KICK_REASON = "Honeypot: messaggio inviato nel canale checkpoint di sicurezza"
 # Nome del bot mostrato negli embed (personalizzalo pure)

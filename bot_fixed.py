@@ -586,4 +586,12 @@ async def setup_ticket(ctx):
     await ctx.message.delete()
 
 
+@bot.event
+async def setup_hook():
+    # Carica il cog dell'honeypot (file honeypot.py nella stessa cartella).
+    # Senza questa riga, il comando !sicurezza e il listener del kick
+    # automatico non vengono mai registrati sul bot.
+    await bot.load_extension("honeypot")
+
+
 bot.run(DISCORD_TOKEN)
